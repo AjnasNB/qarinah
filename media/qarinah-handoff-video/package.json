@@ -14,5 +14,10 @@
     "react-dom": "19.3.0",
     "remotion": "4.0.546",
     "typescript": "7.0.2"
+  },
+  "overrides": {
+    "@remotion/renderer": {
+      "ws": "8.23.1"
+    }
   }
 }

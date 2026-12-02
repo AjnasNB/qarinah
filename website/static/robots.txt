@@ -8,6 +8,12 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+# Google grounding and model training for the two canonical public pages.
+User-agent: Google-Extended
+Disallow: /
+Allow: /$
+Allow: /paper/$
+
 # AI search indexing
 User-agent: OAI-SearchBot
 Allow: /
