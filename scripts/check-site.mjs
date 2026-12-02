@@ -286,6 +286,13 @@ const robots = await readFile(path.join(output, "robots.txt"), "utf8");
 for (const crawler of ["Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "ChatGPT-User", "Claude-User", "Perplexity-User"]) {
   if (!robots.includes(`User-agent: ${crawler}`)) errors.push(`robots.txt is missing ${crawler}`);
 }
+const googleExtendedGroups = robots.trim().split(/\r?\n[ \t]*\r?\n/u)
+  .map((group) => group.split(/\r?\n/u).map((line) => line.trim()).filter((line) => !line.startsWith("#")))
+  .filter((group) => group.some((line) => line.toLowerCase() === "user-agent: google-extended"));
+const googleExtendedPolicy = ["User-agent: Google-Extended", "Disallow: /", "Allow: /$", "Allow: /paper/$"];
+if (googleExtendedGroups.length !== 1 || googleExtendedGroups[0].join("\n") !== googleExtendedPolicy.join("\n")) {
+  errors.push("robots.txt must restrict Google-Extended to the canonical homepage and paper page.");
+}
 
 const llms = await readFile(path.join(output, "llms.txt"), "utf8");
 const llmsFull = await readFile(path.join(output, "llms-full.txt"), "utf8");
