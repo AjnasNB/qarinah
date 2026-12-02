@@ -43,8 +43,8 @@
     ],
     "eligibleSymbolFiles": 216,
     "indexedSymbolFiles": 216,
-    "declarations": 38741,
-    "references": 68954,
+    "declarations": 38748,
+    "references": 68964,
     "definitions": [
       {
         "query": "appendEvent",
@@ -130,5 +130,5 @@
     "No provider model, learned embedding service, wall-clock performance, billing, or private agent history is measured.",
     "A passing result proves these exact structural scenarios, not universal task success or semantic correctness."
   ],
-  "manifestHash": "sha256:53c2299178fe62969d27970f33a1772831c3dd3405001c640b98f5c2ec1e9ea2"
+  "manifestHash": "sha256:34647f9d156abefea1244a86c51d83beca7ca075bb087fd537209543dbe177c9"
 }
