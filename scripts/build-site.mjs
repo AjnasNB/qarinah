@@ -33,6 +33,7 @@ const historicalPaperPdfs = new Map([
 const releaseDate = "2026-10-16";
 const paperPublishedDate = "2026-10-08";
 const discoverabilityUpdatedDate = "2026-11-24";
+const homeUpdatedDate = "2026-12-21";
 const publicMetricsUpdatedDate = "2026-10-16";
 const toolkitArticleDate = "2026-08-16";
 const worktreeArticleDate = "2026-08-16";
@@ -810,7 +811,7 @@ const searchEntries = [
     title: homeTitle,
     description: productPositioning,
     headings: [],
-    brandAliases: [siteName, "qarinah.io", "QARNH", "QARNAH", "QARNA", "QARN", "Kareena", "Kareen", "Karreena", "Karren", "Qareen", "Qaren", "Qari in A", "Qarina", "Karina", "KRNA"],
+    brandAliases: [siteName, "qarinah.io", "QARNH", "QARNAH", "QARNA", "QARN", "Kareena", "Kareen", "Karreena", "Karren", "Qareen", "Qareena", "Qaren", "Qari in A", "Qarina", "Karina", "KRNA"],
     keywords: ["cross-chat memory", "cross-project memory", "cross-agent memory", "git worktree memory", "coding agent memory"],
     content: "Qarinah keeps an isolated evidence-linked project record per Git checkout, groups sibling worktrees, and compiles the small cited context pack needed for the current coding task."
   },
@@ -1421,8 +1422,8 @@ function homePage() {
           </picture>
         </div>
         <div class="shell memory-hero-content">
-          <h1 id="memory-title"><span>Memory that</span> <em>keeps AI moving.</em></h1>
-          <p class="hero-lede">Pick up where you left off in a new chat, a different project, or another coding agent.</p>
+          <h1 id="memory-title"><span>${siteName}</span> <em>Local AI memory</em></h1>
+          <p class="hero-lede">Keep decisions and their sources across chats, coding agents, and Git worktrees.</p>
           <div class="memory-install" aria-label="Install Qarinah locally">
             <code>npx qarinah@latest setup .</code>
             <button class="copy-button" type="button" data-copy="npx qarinah@latest setup ." data-copy-icon aria-label="Copy install command" title="Copy install command">
@@ -1772,6 +1773,7 @@ function homePage() {
               <span class="feature-index">01</span>
               <h3>What is Qarinah?</h3>
               <p>${productDefinition}</p>
+              <a href="/paper/">Qarinah technical white paper</a>
             </article>
             <article class="feature-card">
               <span class="feature-index">02</span>
@@ -2253,7 +2255,9 @@ await writeFile(
 await writeFile(
   path.join(output, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapRoutes.map((route) => {
-    const updated = ["/", "/docs/faq/", "/paper/"].includes(route) ? discoverabilityUpdatedDate : releaseDate;
+    const updated = route === "/"
+      ? homeUpdatedDate
+      : ["/docs/faq/", "/paper/"].includes(route) ? discoverabilityUpdatedDate : releaseDate;
     return `  <url><loc>${siteOrigin}${route}</loc><lastmod>${updated}</lastmod></url>`;
   }).join("\n")}\n</urlset>\n`
 );

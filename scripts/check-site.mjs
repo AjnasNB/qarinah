@@ -325,7 +325,7 @@ const homeGraph = JSON.parse(home.match(/<script type="application\/ld\+json">([
 const website = homeGraph.find((item) => item["@type"] === "WebSite");
 const software = homeGraph.find((item) => item["@type"] === "SoftwareApplication");
 const brandAliases = searchIndex.find((entry) => entry.route === "/")?.brandAliases ?? [];
-const searchVariants = ["QARNH", "QARNAH", "QARNA", "QARN", "Kareena", "Kareen", "Karreena", "Karren", "Qareen", "Qaren", "Qari in A", "Qarina", "Karina", "KRNA"];
+const searchVariants = ["QARNH", "QARNAH", "QARNA", "QARN", "Kareena", "Kareen", "Karreena", "Karren", "Qareen", "Qareena", "Qaren", "Qari in A", "Qarina", "Karina", "KRNA"];
 const publicVariant = new RegExp(`\\b(?:${searchVariants.join("|")})\\b`, "iu");
 if (website?.name !== "Qarinah" || website.url !== "https://qarinah.io/"
   || website.alternateName !== "qarinah.io" || software?.name !== "Qarinah"
@@ -377,7 +377,8 @@ if (!home.includes("What coding agents and developers need to know.") || !home.i
   errors.push("Homepage is missing the direct answer-engine surface.");
 }
 for (const worktreeHeroProof of [
-  '<h1 id="memory-title"><span>Memory that</span> <em>keeps AI moving.</em></h1>',
+  '<h1 id="memory-title"><span>Qarinah</span> <em>Local AI memory</em></h1>',
+  '<a href="/paper/">Qarinah technical white paper</a>',
   "Cross-chat memory",
   "Cross-project memory",
   "Cross-agent memory",
